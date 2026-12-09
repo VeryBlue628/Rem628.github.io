@@ -132,17 +132,19 @@ export function createHandler({config, fetcher=fetch}) {
       const context = questionPrompt(await question(input));
       const hasImages = context.some(part => part.type === 'image_url');
       if (hasImages && !config.vision) return reply(422, {code:'VISION_UNAVAILABLE'});
-      const serviceHeaders = {apikey:config.service, 'Content-Type':'application/json'};
-      if (config.service.startsWith('eyJ')) serviceHeaders.Authorization = 'Bearer '+config.service;
-      const reserved = await fetcher(config.supabase+'/rest/v1/rpc/mb_ai_reserve', {
-        method:'POST',headers:serviceHeaders,signal:AbortSignal.timeout(FETCH_TIMEOUT),
-        body:JSON.stringify({actor:user.id, question_id:input.id, user_limit:config.userLimit,
-          question_limit:config.questionLimit, global_limit:config.globalLimit}),
-      });
-      if (!reserved.ok) return reply(503, {code:'QUOTA_UNAVAILABLE'});
-      const quota = await reserved.json();
-      used = {remaining:quota.remaining, remainingQuestion:quota.remainingQuestion};
-      if (quota.code !== 'OK') return reply(429, {code:quota.code,...used});
+      if (!config.unlimited) {
+        const serviceHeaders = {apikey:config.service, 'Content-Type':'application/json'};
+        if (config.service.startsWith('eyJ')) serviceHeaders.Authorization = 'Bearer '+config.service;
+        const reserved = await fetcher(config.supabase+'/rest/v1/rpc/mb_ai_reserve', {
+          method:'POST',headers:serviceHeaders,signal:AbortSignal.timeout(FETCH_TIMEOUT),
+          body:JSON.stringify({actor:user.id, question_id:input.id, user_limit:config.userLimit,
+            question_limit:config.questionLimit, global_limit:config.globalLimit}),
+        });
+        if (!reserved.ok) return reply(503, {code:'QUOTA_UNAVAILABLE'});
+        const quota = await reserved.json();
+        used = {remaining:quota.remaining, remainingQuestion:quota.remainingQuestion};
+        if (quota.code !== 'OK') return reply(429, {code:quota.code,...used});
+      }
       const messages = [{role:'system',content:SYSTEM},{
         role:'user',content:hasImages ? context : context.map(p=>p.text).join('\n'),
       }, ...input.history];

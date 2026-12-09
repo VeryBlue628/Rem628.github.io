@@ -20,6 +20,7 @@ Deno.serve(createHandler({config:{
   endpoint:base.href.replace(/\/+$/,'')+'/chat/completions',
   model,
   vision:env('DEEPSEEK_VISION') ? env('DEEPSEEK_VISION') === 'true' : model === 'deepseek-flash',
+  unlimited:env('AI_LIMIT_MODE').toLowerCase() === 'unlimited',
   userLimit:limit('AI_USER_DAILY_LIMIT',20,100),
   questionLimit:limit('AI_QUESTION_DAILY_LIMIT',6,20),
   globalLimit:limit('AI_SITE_DAILY_LIMIT',300,5000),
