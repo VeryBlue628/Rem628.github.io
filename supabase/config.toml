@@ -1,0 +1,3 @@
+[functions.ai-solve]
+# The function validates the session and account itself.
+verify_jwt = false

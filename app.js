@@ -1,4 +1,4 @@
-window.MB_VER = "20261119a";
+window.MB_VER = "20261209a";
 
 /* ---------- 全局错误显示（诊断用）：任何脚本错误都显示在页面顶部 ---------- */
 function showFatal(m) {
@@ -288,7 +288,7 @@ function typesetMath(el) {
   if (!/\\\(|\\\[/.test((el||document.body).textContent||'')) return;
   if(!_mathLoad) _mathLoad=new Promise((resolve,reject)=>{
     if(window.MathJax?.typesetPromise){resolve();return;}
-    window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},startup:{typeset:false}};
+    window.MathJax={loader:{load:['ui/safe']},options:{safeOptions:{allow:{URLs:'none',cssIDs:'none',classes:'none',styles:'none'}}},tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},startup:{typeset:false}};
     const script=document.createElement('script');script.src='vendor/mathjax/tex-svg-full.js';
     script.onload=()=>Promise.resolve(window.MathJax.startup.promise).then(resolve,reject);
     script.onerror=()=>{script.remove();delete window.MathJax;reject(Error('公式资源加载失败'));};document.head.appendChild(script);

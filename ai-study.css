@@ -1,0 +1,62 @@
+dialog.ai-dialog {
+  width: min(720px, calc(100% - 24px));
+}
+.ai-dialog .dialog-body {
+  overflow: hidden;
+}
+.ai-chat {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  gap: 12px;
+  max-height: min(640px, calc(85dvh - 115px));
+}
+.ai-log {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.ai-message {
+  background: var(--panel, var(--soft-surface));
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 0 0 10px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.ai-message p, .ai-message h3 {
+  margin: 8px 0 0;
+}
+.ai-message pre {
+  max-width: 100%;
+  overflow: auto;
+  white-space: pre;
+  padding: 10px;
+}
+.ai-user {
+  background: var(--soft-surface);
+}
+#ai-status {
+  margin: 0;
+  min-height: 1.4em;
+  color: var(--muted);
+}
+.ai-compose {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+.ai-compose textarea {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  resize: vertical;
+  max-height: 100px;
+}
+.ai-dialog [hidden] { display: none; }
+
+.ai-button{min-height:44px}.ai-history-action{margin-top:12px}
