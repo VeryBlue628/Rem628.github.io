@@ -7,6 +7,7 @@ window.createAIStudy = function ({modal, escape, typeset, session, endpoint, pub
     VISION_UNAVAILABLE:'当前模型不支持题图，请联系管理员。',
     QUESTION_NOT_FOUND:'暂未找到这道题，请更新题库后重试。',
     BANK_UNAVAILABLE:'题库暂时无法读取，请稍后重试。',
+    QUESTION_IMAGE_UNAVAILABLE:'暂时无法读取这道题的图片，请稍后重试。',
     TOO_LONG:'这轮对话太长，请缩短追问。',
     USER_LIMIT:'今日个人额度已用完，明天可以继续。',
     QUESTION_LIMIT:'这道题今天的解答与追问额度已用完。',
