@@ -3,10 +3,10 @@
   "normalization": "LF",
   "files": {
     "fav_seed.js": "ec00c6deed9202bd4f5cbd5025b16df882817a164977725fddb5e2aa940dc02c",
-    "meta.js": "77fb386a397667dbdc9b152dc3a32b9c3b7f1a2081e34686419c764b472fb7a5",
-    "qmap.js": "892f8cfed244a3078b8cfaf14d00bf5041cdd96cad0c162a750444630967f575",
-    "question-index.js": "9863f336df3b9dd351abc8b28441b8b40d8673b355a2f576c038103de70c861e",
-    "questions.js": "9099a2ab94741ea1ccba1a7a8bf1172f3d0edb9b104f4029609dc15a089d1b89",
+    "meta.js": "e20f13d84229733893c349def62033d6cf90ce4b799ee7ac95ea70c576f6709b",
+    "qmap.js": "abe5ded930dfa8e3e07c7837d1c8d59cdbc9f8e91c0bad44f862e7e9ad276b1e",
+    "question-index.js": "5fc6d2dd535f3bfb43fb2393e400783d921b4bebeda68a6651e6293e2a2c2d84",
+    "questions.js": "d267fa7f1c9adf2b8651cd0ed621906f14f4316f70270cf97eb0eecfdc25c4ea",
     "q_CY_0.js": "26b3d099dfe107e6e759e1fd068ad4da36aeceb09dff64abaecade21309217e9",
     "q_CY_1.js": "76b878d600a5e7299ecc3d4ca8b5adf6997750432a2a4e81da5eb4bf866439a0",
     "q_CY_2.js": "dd9ff8e03727848fd65e7c996148bfa91ae88059c98beab4ff08b7563f595c9d",
@@ -56,7 +56,7 @@
     "q_XD_9.js": "8b59ff3d66fe88346eba1f7c75f58d50cdcc3ebb8882271830f0b4fc21abc1dd",
     "q_CY_3.js": "c94bee2c1565bb3b45b2c1d34b23351fcc5b521707b87ce12d23c0b3a849ddea",
     "q_CY_4.js": "29aa593295279bc65d733592a38d85ed1b8c0b4b5cafbc83e7d62e74c1dcabbd",
-    "q_GL_20.js": "6bf056d81fa8222e03092c880c9052e675e36096e428ec390dd86025af23bca0"
+    "q_GL_20.js": "7fd1cb225e97e298d88881027c09c4482ce44b1b4b6953fbd5c5a301bcb38404"
   },
   "appendOnlyImport": {
     "date": "2026-11-18",
@@ -90,6 +90,16 @@
       "retained": 720,
       "added": 150,
       "totalQuestions": 8667,
+      "chapters": 50
+    },
+    {
+      "date": "2026-12-26",
+      "subject": "GL",
+      "previousTotal": 8667,
+      "retained": 400,
+      "revised": 189,
+      "added": 120,
+      "totalQuestions": 8787,
       "chapters": 50
     }
   ]
