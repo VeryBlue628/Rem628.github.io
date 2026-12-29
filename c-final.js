@@ -1,6 +1,9 @@
 // Use stable IDs from the question index. No answer data or full chapters needed for filtering.
 (function(root){
   'use strict';
+  // q_CY_99 loads before any active bank. Keep its objects separate as
+  // the regular chapter loaders subsequently replace their QDATA entries.
+  if(typeof window!=='undefined')root.CY_ORIGINALS=Object.freeze({...root.QDATA});
   const sections=[
     ['基本知识',4],['顺序结构',7],['选择结构',5],['循环结构',6],['一维数组与字符串',6],
     ['函数',6],['指针',7],['结构体',5],['文件',4]
@@ -25,6 +28,42 @@
   }
   const section=q=>chapter(q)===1?1:Math.max(0,chapter(q)-1);
   const kind=q=>q.t==='multi'?1:q.tag==='判断'?2:0;
+  // Record the new edition only when an unseen question is answered.
+  const editionKey=id=>'cy20261229d_'+id;
+  function priorAnswers(data){
+    const old=new Set();
+    function seen(id,time){
+      if(!/^CY-N[QJM]\d{3}$/.test(id))return;
+      const first=data.prefs?.[editionKey(id)];
+      if(first?.value!==true||!time||time<first.t)old.add(id);
+    }
+    for(const [id,r] of Object.entries(data.rec||{}))seen(id,r?.t);
+    for(const [id,t] of Object.entries(data.recdel||{}))seen(id,t);
+    for(const e of Object.values(data.events||{}))if(e.kind==='answer')seen(e.qid,e.t);
+    for(const e of [...(data.exams||[]),...Object.values(data.drafts||{})]){
+      for(const [id,a] of Object.entries(e.ans||{}))if(a)seen(id,e.answerTimes?.[id]||e.endedAt||e.updatedAt||e.ts);
+    }
+    return old;
+  }
+  function supplement(q){
+    const m=/^CY-N([QJM])(\d{3})$/.exec(q.q);
+    return !!m && Number(m[2])>{Q:620,J:310,M:120}[m[1]] && Number(m[2])<={Q:660,J:330,M:140}[m[1]];
+  }
+  // Do not reuse ambiguous legacy wording in fresh mock papers.
+  const risks=new Set('M060 Q494 M049 Q033 Q575 J292 Q163 Q297 M046 Q511 J252 J257 Q431 M040 Q509'.split(' ').map(id=>'CY-N'+id));
+  const eligible=(q,old)=>chapter(q)>0&&!(old.has(q.q)&&risks.has(q.q));
+  const families=new Map();
+  for(const list of [
+    'Q064 J026','Q501 Q586','Q145 J083 M038','Q164 M050','Q266 M070','Q525 Q597',
+    'Q623 J313','Q624 M124','Q625 M123','Q626 J315','Q627 J314','Q628 J316',
+    'Q630 M126','Q631 M125','Q632 J317','Q633 Q636 M127 J318','Q634 M128',
+    'Q635 J319','Q637 Q641 M129','Q638 M130 J321','Q639 J320','Q640 M060',
+    'Q642 M131 J322','Q644 J323','Q646 M132','Q648 M133','Q649 Q653 J325',
+    'Q650 M134','Q651 M135 J326','Q652 M136','Q654 Q656 M137 J327',
+    'Q655 M138 J328','Q658 M139 J329','Q659 M140 J330','Q621 M121 J311','Q622 J312 M122'
+  ])for(const id of list.split(' '))families.set('CY-N'+id,list);
+  const topic=q=>families.get(q.q)||q.sourceKnowledge;
+
   function shuffle(a){
     a=a.slice();
     for(let i=a.length-1;i>0;i--){
@@ -53,9 +92,9 @@
         if(bin.length<count)throw Error(part[0]+'可用题不足，请检查题库版本');
         const picks=shuffle(bin);
         for(let k=0;k<count;k++){
-          const at=picks.findIndex(q=>!topics.has(q.sourceKnowledge));
+          const at=picks.findIndex(q=>!topics.has(topic(q)));
           const q=picks.splice(Math.max(0,at),1)[0];
-          topics.add(q.sourceKnowledge);
+          topics.add(topic(q));
           groups[kind(q)].push(q);
         }
       }
@@ -207,5 +246,5 @@ Q616 Q571`.split('\n')){
     const [target,...sources]=line.split(' ');
     for(const src of sources)variants.set('CY-N'+src,'CY-N'+target);
   }
-  root.CFinal={sections,chapter,section,kind,draw,variants};
+  root.CFinal={sections,chapter,section,kind,draw,variants,priorAnswers,editionKey,eligible,supplement};
 })(typeof window==='undefined'?module.exports:window);

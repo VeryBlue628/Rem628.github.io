@@ -3,10 +3,10 @@
   "normalization": "LF",
   "files": {
     "fav_seed.js": "ec00c6deed9202bd4f5cbd5025b16df882817a164977725fddb5e2aa940dc02c",
-    "meta.js": "7f76d82c239c1f6c636412d8b00d14fde0fec39fe6bb03db9d880b472ea4c75e",
-    "qmap.js": "3098bff297f12e080f71e64bd6e5ff55d0d18c12060ba2f197d8b86fce0b19f2",
-    "question-index.js": "63457b0e47836933447892b8750726d0b1321ea5bd1b4ca5e7ce2f255e3daea1",
-    "questions.js": "93c5c21f4c134dcd48e9b3b01035fbc91ee26c3e75776180bcf85c2db48e0a60",
+    "meta.js": "5ba2aa6d03bafa02fd90bbdde549df93af2812152fc8c4876631e98b74eec1b1",
+    "qmap.js": "a7c9da5f28491d614480c4419f35307fa923a73e572d64fddaa0332d8a27669f",
+    "question-index.js": "1371ddf8c3382b5fc92a6772e1ff2c2cd2038cfa447e54187fd433153ee6fd55",
+    "questions.js": "e48490d0a7a2323f0b4b27f19890c2091f52a92ff29ae1f0feaef775a4483481",
     "q_CY_0.js": "26b3d099dfe107e6e759e1fd068ad4da36aeceb09dff64abaecade21309217e9",
     "q_CY_1.js": "76b878d600a5e7299ecc3d4ca8b5adf6997750432a2a4e81da5eb4bf866439a0",
     "q_CY_2.js": "dd9ff8e03727848fd65e7c996148bfa91ae88059c98beab4ff08b7563f595c9d",
@@ -54,10 +54,11 @@
     "q_XD_7.js": "c85c610b7b4f574f94337b7ff76ee0a695ff7ce79f3bb26cab91791ff57b2011",
     "q_XD_8.js": "7dfa8b2c1e19b953c897eb0aa78096578912f905bae1c4b509574b00300cff80",
     "q_XD_9.js": "8b59ff3d66fe88346eba1f7c75f58d50cdcc3ebb8882271830f0b4fc21abc1dd",
-    "q_CY_3.js": "15948d05b38ed0057270d26747e66004fa218f8a40fcf90be51960cc2724db97",
-    "q_CY_4.js": "ee8833ad04f510eb7098d3ab3a82a625a09ffe10cafe9e3101a44a49bc0e11b8",
+    "q_CY_3.js": "a21a97e7a9daf83539a5fe9a831cf4900de4dfcc4bebfafbe2ed9aad377d05a0",
+    "q_CY_4.js": "527a48237e491ae9aed10fb3502aeb235a607313fd2e80a25b6c6304ed11076f",
     "q_GL_20.js": "7fd1cb225e97e298d88881027c09c4482ce44b1b4b6953fbd5c5a301bcb38404",
-    "q_CY_5.js": "b2ffb7e041a7736f24b68f045942ed9ef45cd122c772949674d0c0079fd9c652"
+    "q_CY_5.js": "3e2e440332ab7be08e9ed98337c0d94ece8548c4c695710d7c6c9e2ff417b3e6",
+    "q_CY_99.js": "e58ff54ea877719b5cd9ee83965ed2b1723c050b806ad7a07f157b2c9a2b8836"
   },
   "appendOnlyImport": {
     "date": "2026-11-18",
@@ -110,6 +111,16 @@
       "retained": 870,
       "added": 180,
       "totalQuestions": 8967,
+      "chapters": 51
+    },
+    {
+      "date": "2026-12-29",
+      "subject": "CY",
+      "previousTotal": 8967,
+      "retained": 1050,
+      "revised": 31,
+      "added": 80,
+      "totalQuestions": 9047,
       "chapters": 51
     }
   ]

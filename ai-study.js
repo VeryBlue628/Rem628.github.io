@@ -116,9 +116,10 @@ window.createAIStudy = function ({modal, escape, typeset, session, endpoint, pub
       threads.clear();
       owner = account;
     }
+    const chapter = window.CY_ORIGINALS?.[q.q]?.et === q.et && q.et ? 'CY_99' : q._key;
     let thread = threads.get(q.q);
-    if (!thread) {
-      thread = {id:q.q, chapter:q._key, owner:account, history:[], error:'', errorCode:'',busy:false};
+    if (!thread || thread.chapter !== chapter) {
+      thread = {id:q.q, chapter, owner:account, history:[], error:'', errorCode:'',busy:false};
       if (threads.size >= 24) threads.delete(threads.keys().next().value);
       threads.set(q.q,thread);
     }

@@ -74,6 +74,16 @@ assert.equal(response.status,200);
 assert.equal(typeof prompts.at(-1)[1].content,'string');
 assert.equal(imageRequests.length,imageCount);
 
+for (const [chapter,id,part] of [
+  ['CY_99','CY-NM060','交给 puts'],
+  ['CY_5','CY-NM060','abcd'],
+  ['CY_3','CY-NQ660','fread'],
+  ['CY_4','CY-NJ330','推进']
+]) {
+  const r=await request({chapter,id});
+  assert.equal(r.status,200);
+  assert(prompts.at(-1)[1].content.includes(part));
+}
 providerStatus = 503;
 response = await request(textOnly);
 assert.equal(response.status,502);
