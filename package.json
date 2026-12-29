@@ -5,7 +5,7 @@
   "description": "Buildless university question bank with local-first learning records",
   "scripts": {
     "build": "node scripts/build-offline.cjs",
-    "test": "node tests/core.cjs && node tests/c-bank.cjs && node tests/gl-bank.cjs && node tests/ai-solve.mjs",
+    "test": "node tests/core.cjs && node tests/c-bank.cjs && node tests/c-final.cjs && node tests/gl-bank.cjs && node tests/ai-solve.mjs",
     "check": "node scripts/check.cjs"
   },
   "engines": {

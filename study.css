@@ -24,3 +24,13 @@ body:has(dialog[open]){overflow:hidden}.calc-entry{width:100%;min-height:120px;r
 /* Preserve field width and whitespace in C literals and output choices. */
 .question-card[id^="q-CY-N"] :is(p,.option-content) code{white-space:pre-wrap;overflow-wrap:anywhere}
 .question-layout > :first-child{min-width:0}
+
+.exam-tabs{display:flex;flex-wrap:wrap;gap:20px;max-width:100%}
+.c-final-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.c-final-grid>div{display:grid;grid-template-columns:1fr auto;gap:10px 5px;border:1px solid var(--line);padding:14px;border-radius:14px;font-size:.9rem}
+.c-final-grid>div>:last-child{grid-column:1/-1}
+.c-final-grid strong{color:var(--blue);white-space:nowrap}
+.c-final-report{margin:14px 0}
+.c-final-report summary,.c-final-layout summary{cursor:pointer;color:var(--blue);padding:10px 0}
+@media(max-width:1000px){.c-final-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.exam-tabs{display:grid;gap:4px;grid-template-columns:1fr 1fr;width:100%}.exam-tabs button{padding:8px 4px;white-space:nowrap}.c-final-grid{gap:8px}.c-final-grid>div{padding:10px;display:flex;flex-direction:column;justify-content:space-between;gap:4px}.c-final-layout{padding-bottom:50px}}
